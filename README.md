@@ -6,17 +6,9 @@ App móvil de Scora: colecciones personalizables, compartidas y evaluables. Hech
 
 1. Levantar [scora-backend](https://github.com/dianaCgarcia/scora-backend).
 2. Instalar las dependencias con `npm install`.
-3. Indicar dónde está el backend. `.env` trae la dirección para el emulador de Android. Para cualquier otro caso, crear un archivo `.env.local`, que no se sube a git:
+3. Iniciar la app con `npm start` y abrirla con Expo Go (SDK 54), con un emulador o en el navegador (tecla `w`). El teléfono tiene que estar en la misma red wifi que la computadora.
 
-   | Dónde corre la app | `EXPO_PUBLIC_API_URL` |
-   | --- | --- |
-   | Emulador de Android | `http://10.0.2.2:3000/api` |
-   | Simulador de iOS o navegador | `http://localhost:3000/api` |
-   | Teléfono real, en la misma red wifi | `http://<IP de la computadora>:3000/api` |
-
-4. Iniciar la app con `npm start` y abrirla con Expo Go (SDK 54) o con un emulador.
-
-Después de cambiar un archivo `.env` hay que reiniciar `npm start`.
+La app busca el backend en la misma computadora que corre `npm start`, en el puerto 3000. Si está en otro lugar, o se usa `--tunnel`, hay que copiar `.env.example` como `.env.local`, poner ahí la dirección y volver a correr `npm start`. Las versiones publicadas necesitan siempre `EXPO_PUBLIC_API_URL`.
 
 En el navegador (`npm run web`), el backend tiene que incluir `http://localhost:8081` en `CORS_ORIGINS`. La versión web es solo para desarrollo.
 
