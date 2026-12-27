@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "scora-mobile",
+    "name": "Scora",
     "slug": "scora-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -27,7 +27,16 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Scora usa tus fotos para ilustrar los ítems de tus colecciones.",
+          "cameraPermission": "Scora usa la cámara para sacar fotos de los ítems de tus colecciones.",
+          "microphonePermission": false
+        }
+      ]
     ]
   }
 }

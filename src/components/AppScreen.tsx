@@ -1,53 +1,57 @@
-import React from 'react'
+import type { ReactNode } from 'react'
 import {
+  KeyboardAvoidingView,
   ScrollView,
   StyleSheet,
   View,
+  type ScrollViewProps,
   type StyleProp,
   type ViewStyle,
 } from 'react-native'
-
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { colors, spacing } from '../theme'
 
 type AppScreenProps = {
-  children: React.ReactNode
+  children: ReactNode
+  /** Queda fijo arriba, fuera del scroll. */
+  header?: ReactNode
+  /** Queda fijo abajo, por encima del teclado. */
+  footer?: ReactNode
   scrollable?: boolean
-  style?: StyleProp<ViewStyle>
-  padding?: boolean
+  refreshControl?: ScrollViewProps['refreshControl']
+  contentStyle?: StyleProp<ViewStyle>
 }
 
 export function AppScreen({
   children,
+  header,
+  footer,
   scrollable = false,
-  style,
-  padding = true,
+  refreshControl,
+  contentStyle,
 }: AppScreenProps) {
-  const contentStyle: StyleProp<ViewStyle> = [
-    styles.content,
-    padding && styles.padding,
-    style,
-  ]
-
-  if (scrollable) {
-    return (
-      <SafeAreaView style={styles.safeArea}>
-        <ScrollView
-          contentContainerStyle={contentStyle}
-          showsVerticalScrollIndicator={false}
-        >
-          {children}
-        </ScrollView>
-      </SafeAreaView>
-    )
-  }
-
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={contentStyle}>
-        {children}
-      </View>
+      <KeyboardAvoidingView behavior="padding" style={styles.flex}>
+        {header}
+
+        {scrollable ? (
+          <ScrollView
+            style={styles.flex}
+            contentContainerStyle={[styles.scrollContent, contentStyle]}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+            refreshControl={refreshControl}
+          >
+            {children}
+          </ScrollView>
+        ) : (
+          <View style={[styles.flex, contentStyle]}>{children}</View>
+        )}
+
+        {footer && <View style={styles.footer}>{footer}</View>}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   )
 }
@@ -57,13 +61,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-
-  content: {
-    flexGrow: 1,
-    backgroundColor: colors.background,
+  flex: {
+    flex: 1,
   },
-
-  padding: {
+  scrollContent: {
+    flexGrow: 1,
     paddingHorizontal: spacing.md,
+    paddingBottom: spacing.xl,
+  },
+  footer: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    backgroundColor: colors.surface,
   },
 })

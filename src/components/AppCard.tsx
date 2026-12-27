@@ -1,52 +1,60 @@
-import React from 'react'
-import { StyleSheet, View, type StyleProp, type ViewStyle, } from 'react-native'
-import { colors, radius, spacing, } from '../theme'
+import type { ReactNode } from 'react'
+import {
+  Pressable,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native'
+
+import { colors, radius, shadows, spacing } from '../theme'
 
 type AppCardProps = {
-  children: React.ReactNode
-  style?: StyleProp<ViewStyle>
+  children: ReactNode
+  onPress?: () => void
+  accessibilityLabel?: string
   padding?: boolean
+  style?: StyleProp<ViewStyle>
 }
 
 export function AppCard({
   children,
-  style,
+  onPress,
+  accessibilityLabel,
   padding = true,
+  style,
 }: AppCardProps) {
-  const cardStyle: StyleProp<ViewStyle> = [
-    styles.card,
-    padding && styles.padding,
-    style,
-  ]
+  const cardStyle = [styles.card, padding && styles.padding, style]
+
+  if (!onPress) {
+    return <View style={cardStyle}>{children}</View>
+  }
 
   return (
-    <View style={cardStyle}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      onPress={onPress}
+      style={({ pressed }) => [cardStyle, pressed && styles.pressed]}
+    >
       {children}
-    </View>
+    </Pressable>
   )
 }
 
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-
     borderRadius: radius.lg,
-
     borderWidth: 1,
     borderColor: colors.border,
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 6,
-    },
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-
-    elevation: 4,
+    ...shadows.card,
   },
-
   padding: {
     padding: spacing.md,
+  },
+  pressed: {
+    borderColor: colors.primaryBorder,
+    backgroundColor: colors.background,
   },
 })

@@ -1,133 +1,120 @@
-import React from 'react'
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  View,
-} from 'react-native'
+import type { ComponentProps } from 'react'
+import { ActivityIndicator, Pressable, StyleSheet } from 'react-native'
+import { MaterialIcons } from '@expo/vector-icons'
 
+import { colors, radius, shadows, spacing } from '../theme'
 import { AppText } from './AppText'
-import { button, colors } from '../theme'
 
-interface AppButtonProps {
-  title?: string
-  icon?: React.ReactNode
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 
+type AppButtonProps = {
+  title: string
   onPress: () => void
-
-  variant?: 'primary' | 'secondary' | 'ghost'
-
+  icon?: ComponentProps<typeof MaterialIcons>['name']
+  variant?: Variant
   size?: 'small' | 'medium'
-
-  shape?: 'pill' | 'rounded'
-
-  fullWidth?: boolean
-
   disabled?: boolean
-
   loading?: boolean
+}
+
+const palette: Record<
+  Variant,
+  { background: string; border: string; text: string }
+> = {
+  primary: {
+    background: colors.primary,
+    border: colors.primary,
+    text: colors.white,
+  },
+  secondary: {
+    background: colors.surface,
+    border: colors.borderStrong,
+    text: colors.text,
+  },
+  ghost: {
+    background: 'transparent',
+    border: 'transparent',
+    text: colors.primary,
+  },
+  danger: {
+    background: colors.roseSoft,
+    border: colors.roseSoft,
+    text: colors.roseStrong,
+  },
 }
 
 export function AppButton({
   title,
-  icon,
   onPress,
+  icon,
   variant = 'primary',
   size = 'medium',
-  shape = 'pill',
-  fullWidth = false,
   disabled = false,
   loading = false,
 }: AppButtonProps) {
-  const isSmall = size === 'small'
-
-  const backgroundColor = getBackgroundColor(variant)
-
-  const textColor = getTextColor(variant)
-
-  const shadowStyle =
-    variant === 'primary'
-      ? button.shadows.primary
-      : variant === 'secondary'
-        ? button.shadows.secondary
-        : undefined
+  const { background, border, text } = palette[variant]
+  const isInactive = disabled || loading
 
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      accessibilityState={{ disabled: isInactive, busy: loading }}
       onPress={onPress}
-      disabled={disabled || loading}
+      disabled={isInactive}
       style={({ pressed }) => [
         styles.base,
-        {
-          backgroundColor,
-          height: button.heights[size],
-          borderRadius: button.radius[shape],
-          paddingHorizontal: button.horizontalPadding[size],
-          width: fullWidth ? '100%' : undefined,
-          opacity: disabled ? 0.5 : pressed ? 0.9 : 1,
-        },
-        shadowStyle,
+        size === 'small' ? styles.small : styles.medium,
+        { backgroundColor: background, borderColor: border },
+        variant === 'primary' && !isInactive && shadows.floating,
+        disabled && styles.disabled,
+        pressed && styles.pressed,
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={textColor} />
+        <ActivityIndicator color={text} />
       ) : (
-        <View style={styles.content}>
-          {!isSmall && title && (
-            <AppText
-              variant="body"
-              style={{
-                color: textColor,
-              }}
-            >
-              {title}
-            </AppText>
-          )}
-
-          {icon}
-        </View>
+        <>
+          {icon && <MaterialIcons name={icon} size={20} color={text} />}
+          <AppText
+            variant={size === 'small' ? 'bodySmall' : 'subtitle'}
+            color={text}
+            numberOfLines={1}
+            style={styles.title}
+          >
+            {title}
+          </AppText>
+        </>
       )}
     </Pressable>
   )
 }
 
-function getBackgroundColor(
-  variant: 'primary' | 'secondary' | 'ghost',
-) {
-  switch (variant) {
-    case 'secondary':
-      return colors.secondary
-
-    case 'ghost':
-      return 'transparent'
-
-    default:
-      return colors.primary
-  }
-}
-
-function getTextColor(
-  variant: 'primary' | 'secondary' | 'ghost',
-) {
-  switch (variant) {
-    case 'ghost':
-      return colors.primary
-
-    default:
-      return colors.white
-  }
-}
-
 const styles = StyleSheet.create({
   base: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  content: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: spacing.sm,
+    borderWidth: 1,
+    borderRadius: radius.md,
+  },
+  small: {
+    minHeight: 44,
+    paddingHorizontal: spacing.md,
+  },
+  medium: {
+    minHeight: 52,
+    paddingHorizontal: spacing.lg,
+  },
+  title: {
+    fontWeight: '600',
+    flexShrink: 1,
+  },
+  disabled: {
+    opacity: 0.45,
+  },
+  pressed: {
+    opacity: 0.85,
   },
 })
