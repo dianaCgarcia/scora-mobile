@@ -66,7 +66,13 @@ export function ImagePickerControl({
 
   return (
     <View style={styles.container}>
-      <View style={[styles.preview, !uri && styles.dropzone]}>
+      <View
+        // En Android, quitarle el borde a una vista con overflow "hidden" deja
+        // de dibujar su contenido. Con una key por estado, cada uno usa su
+        // propia vista y la foto elegida se ve.
+        key={uri ? 'photo' : 'empty'}
+        style={[styles.preview, !uri && styles.dropzone]}
+      >
         {uri ? (
           <CoverImage
             name={t('image.preview')}

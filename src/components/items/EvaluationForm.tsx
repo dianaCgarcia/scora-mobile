@@ -48,19 +48,20 @@ export function EvaluationForm({
       ? like !== null
       : score !== null && isValidRating(score, config)
 
-  const submit = () => {
-    save.mutate(
-      {
+  // Se usa mutateAsync porque los callbacks de mutate no se ejecutan si el
+  // componente se desmonta, y este se vuelve a montar al refrescar el ítem.
+  const submit = async () => {
+    try {
+      await save.mutateAsync({
         ...(config.ratingType === 'SIMPLE'
           ? { simpleRating: like ?? undefined }
           : { numericRating: score ?? undefined }),
         notes: notes.trim(),
-      },
-      {
-        onSuccess: () => showSuccess(t('evaluation.saved')),
-        onError: showError,
-      },
-    )
+      })
+      showSuccess(t('evaluation.saved'))
+    } catch (error) {
+      showError(error)
+    }
   }
 
   const handleRemove = async () => {
@@ -71,10 +72,12 @@ export function EvaluationForm({
     })
     if (!accepted) return
 
-    remove.mutate(undefined, {
-      onSuccess: () => showSuccess(t('evaluation.deleted')),
-      onError: showError,
-    })
+    try {
+      await remove.mutateAsync()
+      showSuccess(t('evaluation.deleted'))
+    } catch (error) {
+      showError(error)
+    }
   }
 
   return (
@@ -103,7 +106,7 @@ export function EvaluationForm({
           title={t(evaluation ? 'evaluation.update' : 'evaluation.save')}
           disabled={!canSave}
           loading={save.isPending}
-          onPress={submit}
+          onPress={() => void submit()}
         />
         {evaluation && (
           <AppButton

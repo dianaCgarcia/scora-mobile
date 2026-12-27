@@ -181,10 +181,14 @@ function ManagedMember({
     })
     if (!accepted) return
 
-    removeMember.mutate(member.userId, {
-      onSuccess: () => showSuccess(t('members.removed')),
-      onError: showError,
-    })
+    // mutateAsync: esta fila se desmonta al refrescar la lista, y los callbacks
+    // de mutate no se ejecutarían.
+    try {
+      await removeMember.mutateAsync(member.userId)
+      showSuccess(t('members.removed'))
+    } catch (error) {
+      showError(error)
+    }
   }
 
   return (
