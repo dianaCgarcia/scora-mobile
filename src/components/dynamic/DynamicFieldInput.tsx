@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import type { DetailField } from '../../types/models'
 import { getMaxYear, MIN_YEAR } from '../../utils/validation'
 import { AppTextInput } from '../AppTextInput'
+import { MultiSelect } from '../MultiSelect'
 import type { FieldError, FieldValue } from './fieldValues'
-import { TagsInput } from './TagsInput'
 
 type DynamicFieldInputProps = {
   field: DetailField
@@ -31,12 +31,13 @@ export function DynamicFieldInput({
 
   if (field.type === 'MULTI_STRING') {
     return (
-      <TagsInput
+      <MultiSelect
         {...common}
-        tags={value.tags}
-        pendingTag={value.pendingTag}
-        suggestions={field.options.map((option) => option.value)}
-        onChange={(next) => onChange({ ...value, ...next })}
+        canCreate
+        placeholder={t('fields.chooseTags')}
+        options={field.options.map((option) => option.value)}
+        selected={value.tags}
+        onChange={(tags) => onChange({ ...value, tags })}
       />
     )
   }

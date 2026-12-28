@@ -21,3 +21,9 @@ export function parseDecimal(text: string): number | null {
 export function normalizeTag(value: string): string {
   return value.trim().toUpperCase()
 }
+
+/** Agrega la etiqueta normalizada, si no está vacía ni repetida. */
+export function addTag(tags: string[], rawTag: string): string[] {
+  const tag = normalizeTag(rawTag)
+  return tag && !tags.includes(tag) ? [...tags, tag] : tags
+}

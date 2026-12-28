@@ -76,7 +76,8 @@ export interface DetailValue {
   valueString: string | null
   valueStringArray: string[]
   valueNumber: number | null
-  field: DetailField
+  /** Sin las opciones: están en el detalle de la colección. */
+  field: Omit<DetailField, 'options'>
 }
 
 export interface Item {

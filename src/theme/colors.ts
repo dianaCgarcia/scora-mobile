@@ -29,5 +29,6 @@ export const colors = {
   borderStrong: '#CBD5E1',
 
   overlay: 'rgba(15, 23, 42, 0.5)',
+  viewer: '#000000',
   white: '#FFFFFF',
 } as const
