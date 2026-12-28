@@ -22,9 +22,9 @@ cd android
 EXPO_PUBLIC_API_URL=https://scora-backend-aonu.onrender.com/api ./gradlew :app:assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
 ```
 
-El APK queda en `android/app/build/outputs/apk/release/`. La dirección del backend se graba al compilar. Antes de cada versión nueva hay que subir `android.versionCode` en `app.json`.
+El APK queda en `android/app/build/outputs/apk/release/`. La dirección del backend se graba al compilar. Si cambia, hay que agregar `:app:createBundleReleaseJsAndAssets --rerun` antes de `:app:assembleRelease`, porque Gradle no la detecta. Antes de cada versión nueva hay que subir `android.versionCode` en `app.json`.
 
-Se firma con la clave de prueba de la plantilla de Expo, que es pública: sirve para repartirlo entre conocidos, no para publicarlo en Google Play. `prebuild` cambia los scripts `android` e `ios` de `package.json`; ese cambio no se sube.
+Se firma con la clave de prueba de la plantilla de Expo, que es pública: sirve para repartirlo entre conocidos, no para publicarlo en Google Play. Antes de compilar conviene correr `npx expo-doctor`: dos versiones de un mismo módulo nativo hacen que el APK se cierre al abrir, aunque en Expo Go funcione. `prebuild` cambia los scripts `android` e `ios` de `package.json`; ese cambio no se sube.
 
 ## Estructura
 
