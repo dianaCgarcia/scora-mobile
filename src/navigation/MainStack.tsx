@@ -5,7 +5,9 @@ import { CollectionDetailScreen } from '../screens/collections/CollectionDetailS
 import { CollectionFormScreen } from '../screens/collections/CollectionFormScreen'
 import { CollectionsScreen } from '../screens/collections/CollectionsScreen'
 import { MembersScreen } from '../screens/collections/MembersScreen'
+import { ImageViewerScreen } from '../screens/items/ImageViewerScreen'
 import { ItemDetailScreen } from '../screens/items/ItemDetailScreen'
+import { ItemFiltersScreen } from '../screens/items/ItemFiltersScreen'
 import { ItemFormScreen } from '../screens/items/ItemFormScreen'
 import type { MainStackParamList } from '../types/navigation'
 
@@ -20,6 +22,12 @@ export function MainStack() {
       <Stack.Screen name="Members" component={MembersScreen} />
       <Stack.Screen name="ItemForm" component={ItemFormScreen} />
       <Stack.Screen name="ItemDetail" component={ItemDetailScreen} />
+      <Stack.Screen name="ItemFilters" component={ItemFiltersScreen} />
+      <Stack.Screen
+        name="ImageViewer"
+        component={ImageViewerScreen}
+        options={{ animation: 'fade' }}
+      />
       <Stack.Screen name="Account" component={AccountScreen} />
     </Stack.Navigator>
   )

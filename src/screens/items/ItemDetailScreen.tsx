@@ -1,4 +1,5 @@
-import { RefreshControl, StyleSheet, View } from 'react-native'
+import { Pressable, RefreshControl, StyleSheet, View } from 'react-native'
+import { MaterialIcons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 
 import { AppScreen } from '../../components/AppScreen'
@@ -120,12 +121,29 @@ export function ItemDetailScreen({
         />
       }
     >
-      <CoverImage
-        name={name}
-        imageUrl={imageUrl}
-        initialSize={72}
-        style={imageUrl ? styles.cover : styles.coverPlaceholder}
-      />
+      {imageUrl ? (
+        <Pressable
+          accessibilityRole="imagebutton"
+          accessibilityLabel={t('image.viewLarge')}
+          onPress={() => navigation.navigate('ImageViewer', { imageUrl, name })}
+        >
+          <CoverImage
+            name={name}
+            imageUrl={imageUrl}
+            initialSize={72}
+            style={styles.cover}
+          />
+          <View style={styles.expand}>
+            <MaterialIcons name="zoom-out-map" size={20} color={colors.white} />
+          </View>
+        </Pressable>
+      ) : (
+        <CoverImage
+          name={name}
+          initialSize={72}
+          style={styles.coverPlaceholder}
+        />
+      )}
 
       <View style={styles.heading}>
         <AppText
@@ -171,6 +189,14 @@ const styles = StyleSheet.create({
     width: '100%',
     aspectRatio: 4 / 3,
     borderRadius: radius.xl,
+  },
+  expand: {
+    position: 'absolute',
+    right: 12,
+    bottom: 12,
+    padding: spacing.sm,
+    borderRadius: radius.full,
+    backgroundColor: colors.overlay,
   },
   coverPlaceholder: {
     width: '100%',

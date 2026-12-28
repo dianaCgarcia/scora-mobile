@@ -10,6 +10,7 @@ import { Chip } from '../../components/Chip'
 import { RatingTypeBadge } from '../../components/collections/RatingTypeBadge'
 import { Fab, FAB_CLEARANCE } from '../../components/Fab'
 import { IconButton } from '../../components/IconButton'
+import { ActiveFilters } from '../../components/items/ActiveFilters'
 import { ItemCard, type ItemLayout } from '../../components/items/ItemCard'
 import { RoleBadge } from '../../components/RoleBadge'
 import { ScreenHeader } from '../../components/ScreenHeader'
@@ -21,6 +22,11 @@ import { useManualRefresh } from '../../hooks/useManualRefresh'
 import { colors, spacing } from '../../theme'
 import type { CollectionDetail, Item } from '../../types/models'
 import type { MainScreenProps } from '../../types/navigation'
+import {
+  keepKnownFilters,
+  matchesFilters,
+  type ItemFilters,
+} from '../../utils/itemFilters'
 import { canWrite, isOwner } from '../../utils/permissions'
 import { formatNumber } from '../../utils/rating'
 import { matchesSearch } from '../../utils/search'
@@ -56,9 +62,22 @@ export function CollectionDetailScreen({
   const [sort, setSort] = useState<Sort>('recent')
   const [layout, setLayout] = useState<ItemLayout>('list')
 
+  const filters = useMemo(
+    () =>
+      keepKnownFilters(
+        route.params.filters ?? {},
+        collection.data?.detailFields ?? [],
+      ),
+    [route.params.filters, collection.data?.detailFields],
+  )
+  const filterCount = Object.keys(filters).length
+  const setFilters = (next: ItemFilters) =>
+    navigation.setParams({ filters: next })
+
   const visible = useMemo(
     () =>
       (items.data ?? [])
+        .filter((item) => matchesFilters(item, filters))
         .filter((item) =>
           matchesSearch(search, [
             item.name,
@@ -70,7 +89,7 @@ export function CollectionDetailScreen({
           ]),
         )
         .sort(sorters[sort]),
-    [items.data, search, sort],
+    [items.data, filters, search, sort],
   )
 
   const role = collection.data?.currentUserPermission
@@ -169,6 +188,20 @@ export function CollectionDetailScreen({
                       returnKeyType="search"
                     />
                   </View>
+                  {config.detailFields.length > 0 && (
+                    <IconButton
+                      icon="filter-list"
+                      label={t('filters.title')}
+                      outlined
+                      color={filterCount > 0 ? colors.primary : undefined}
+                      onPress={() =>
+                        navigation.navigate('ItemFilters', {
+                          collectionId,
+                          filters,
+                        })
+                      }
+                    />
+                  )}
                   <IconButton
                     icon={layout === 'list' ? 'grid-view' : 'view-list'}
                     label={t(
@@ -180,6 +213,13 @@ export function CollectionDetailScreen({
                     }
                   />
                 </View>
+                {filterCount > 0 && (
+                  <ActiveFilters
+                    fields={config.detailFields}
+                    filters={filters}
+                    onChange={setFilters}
+                  />
+                )}
                 <View style={styles.sort}>
                   {sortOptions.map((option) => (
                     <Chip
@@ -190,6 +230,11 @@ export function CollectionDetailScreen({
                     />
                   ))}
                 </View>
+                {(filterCount > 0 || search.trim() !== '') && (
+                  <AppText variant="bodySmall" color={colors.textMuted}>
+                    {t('items.resultCount', { count: visible.length })}
+                  </AppText>
+                )}
               </>
             )}
           </View>

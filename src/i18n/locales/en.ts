@@ -1,5 +1,6 @@
 export const en = {
   common: {
+    close: 'Close',
     back: 'Back',
     cancel: 'Cancel',
     delete: 'Delete',
@@ -196,6 +197,7 @@ export const en = {
       NUMBER: 'Number',
       YEAR: 'Year',
     },
+    chooseTags: 'Choose or add',
     addTag: 'Add tag',
     addTagNamed: 'Add {{tag}}',
     removeTag: 'Remove {{tag}}',
@@ -205,6 +207,32 @@ export const en = {
       required: 'This field is required.',
       number: 'Enter a valid number.',
       year: 'Enter a year between {{min}} and {{max}}.',
+    },
+  },
+  picker: {
+    search: 'Search',
+    searchOrAdd: 'Search or write a new one',
+    empty: 'There are no options yet.',
+    done: 'Done',
+    doneCount: 'Done ({{count}})',
+    selectedCount_one: '{{count}} selected',
+    selectedCount_other: '{{count}} selected',
+  },
+  filters: {
+    title: 'Filters',
+    description:
+      'Items must match every filter. Within the same field, any of the chosen values is enough.',
+    any: 'Any',
+    from: 'From',
+    to: 'To',
+    clear: 'Clear',
+    apply: 'Apply filters',
+    showResults_one: 'Show {{count}} item',
+    showResults_other: 'Show {{count}} items',
+    remove: 'Remove the filter {{name}}',
+    errors: {
+      number: 'Enter valid numbers.',
+      order: '“From” can’t be greater than “To”.',
     },
   },
   ratings: {
@@ -230,6 +258,8 @@ export const en = {
     },
   },
   items: {
+    resultCount_one: '{{count}} result',
+    resultCount_other: '{{count}} results',
     search: 'Search items',
     showGrid: 'Show as grid',
     showList: 'Show as list',
@@ -273,6 +303,8 @@ export const en = {
     processing: 'Preparing photo…',
     uploading: 'Uploading photo…',
     failed: 'We couldn’t open that photo. Try another one.',
+    loadFailed: 'We couldn’t load the photo.',
+    viewLarge: 'View photo full size',
     uploadFailed: 'The photo couldn’t be uploaded. Try again.',
     cameraDenied: 'Allow camera access in your phone’s settings to take photos.',
   },

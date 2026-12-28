@@ -4,7 +4,6 @@ import { formatNumber } from '../../utils/rating'
 import {
   getMaxYear,
   MIN_YEAR,
-  normalizeTag,
   parseDecimal,
 } from '../../utils/validation'
 
@@ -14,15 +13,13 @@ export interface FieldValue {
   text: string
   /** MULTI_STRING */
   tags: string[]
-  /** MULTI_STRING: etiqueta escrita que todavía no se agregó. */
-  pendingTag: string
 }
 
 export type FieldValues = Record<string, FieldValue>
 
 export type FieldError = 'required' | 'number' | 'year'
 
-export const emptyFieldValue: FieldValue = { text: '', tags: [], pendingTag: '' }
+export const emptyFieldValue: FieldValue = { text: '', tags: [] }
 
 export function toFieldValues(detailValues: DetailValue[]): FieldValues {
   return Object.fromEntries(
@@ -33,15 +30,9 @@ export function toFieldValues(detailValues: DetailValue[]): FieldValues {
           value.valueString ??
           (value.valueNumber !== null ? String(value.valueNumber) : ''),
         tags: value.valueStringArray,
-        pendingTag: '',
       },
     ]),
   )
-}
-
-export function addTag(tags: string[], rawTag: string): string[] {
-  const tag = normalizeTag(rawTag)
-  return tag && !tags.includes(tag) ? [...tags, tag] : tags
 }
 
 export function validateField(
@@ -49,8 +40,7 @@ export function validateField(
   value: FieldValue,
 ): FieldError | undefined {
   if (field.type === 'MULTI_STRING') {
-    const isEmpty = addTag(value.tags, value.pendingTag).length === 0
-    return field.required && isEmpty ? 'required' : undefined
+    return field.required && value.tags.length === 0 ? 'required' : undefined
   }
 
   if (!value.text.trim()) {
@@ -89,10 +79,7 @@ export function toDetailValueInputs(
       case 'STRING':
         return { fieldId: field.id, valueString: value.text }
       case 'MULTI_STRING':
-        return {
-          fieldId: field.id,
-          valueStringArray: addTag(value.tags, value.pendingTag),
-        }
+        return { fieldId: field.id, valueStringArray: value.tags }
       case 'NUMBER':
       case 'YEAR':
         return {

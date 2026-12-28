@@ -6,12 +6,12 @@ import { AppCard } from '../AppCard'
 import { AppText } from '../AppText'
 import { AppTextInput } from '../AppTextInput'
 import { Chip } from '../Chip'
-import { TagsInput } from '../dynamic/TagsInput'
 import { FormField } from '../FormField'
 import { IconButton } from '../IconButton'
 import { SwitchRow } from '../SwitchRow'
 import type { FieldDraft } from './fieldDraft'
 import { fieldTypes } from './fieldTypes'
+import { TagsInput } from './TagsInput'
 
 type FieldDraftEditorProps = {
   draft: FieldDraft

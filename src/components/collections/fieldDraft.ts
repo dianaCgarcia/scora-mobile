@@ -1,6 +1,6 @@
 import type { CreateDetailFieldDto } from '../../types/dtos'
 import type { DetailFieldType } from '../../types/models'
-import { addTag } from '../dynamic/fieldValues'
+import { addTag } from '../../utils/validation'
 
 /** Campo que se está definiendo y todavía no existe en el backend. */
 export interface FieldDraft {

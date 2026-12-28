@@ -2,6 +2,7 @@ import type { Translations } from './en'
 
 export const es: Translations = {
   common: {
+    close: 'Cerrar',
     back: 'Volver',
     cancel: 'Cancelar',
     delete: 'Eliminar',
@@ -199,6 +200,7 @@ export const es: Translations = {
       NUMBER: 'Número',
       YEAR: 'Año',
     },
+    chooseTags: 'Elegir o agregar',
     addTag: 'Agregar etiqueta',
     addTagNamed: 'Agregar {{tag}}',
     removeTag: 'Quitar {{tag}}',
@@ -208,6 +210,32 @@ export const es: Translations = {
       required: 'Este campo es obligatorio.',
       number: 'Escribe un número válido.',
       year: 'Escribe un año entre {{min}} y {{max}}.',
+    },
+  },
+  picker: {
+    search: 'Buscar',
+    searchOrAdd: 'Busca o escribe una nueva',
+    empty: 'Todavía no hay opciones.',
+    done: 'Listo',
+    doneCount: 'Listo ({{count}})',
+    selectedCount_one: '{{count}} valor',
+    selectedCount_other: '{{count}} valores',
+  },
+  filters: {
+    title: 'Filtros',
+    description:
+      'Se muestran los ítems que cumplen todos los filtros. Dentro de un mismo campo, alcanza con uno de los valores elegidos.',
+    any: 'Cualquiera',
+    from: 'Desde',
+    to: 'Hasta',
+    clear: 'Limpiar',
+    apply: 'Aplicar filtros',
+    showResults_one: 'Ver {{count}} ítem',
+    showResults_other: 'Ver {{count}} ítems',
+    remove: 'Quitar el filtro {{name}}',
+    errors: {
+      number: 'Escribe números válidos.',
+      order: '«Desde» no puede ser mayor que «Hasta».',
     },
   },
   ratings: {
@@ -233,6 +261,8 @@ export const es: Translations = {
     },
   },
   items: {
+    resultCount_one: '{{count}} resultado',
+    resultCount_other: '{{count}} resultados',
     search: 'Buscar ítems',
     showGrid: 'Ver en cuadrícula',
     showList: 'Ver en lista',
@@ -276,6 +306,8 @@ export const es: Translations = {
     processing: 'Preparando la foto…',
     uploading: 'Subiendo la foto…',
     failed: 'No pudimos abrir esa foto. Prueba con otra.',
+    loadFailed: 'No pudimos cargar la foto.',
+    viewLarge: 'Ver la foto en grande',
     uploadFailed: 'No se pudo subir la foto. Inténtalo de nuevo.',
     cameraDenied:
       'Permite el acceso a la cámara en los ajustes del teléfono para sacar fotos.',

@@ -2,22 +2,18 @@ import { StyleSheet, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { spacing } from '../../theme'
+import { addTag } from '../../utils/validation'
 import { AppTextInput } from '../AppTextInput'
 import { Chip } from '../Chip'
 import { FormField } from '../FormField'
 import { IconButton } from '../IconButton'
-import { addTag } from './fieldValues'
 
 type TagsInputProps = {
   label: string
   tags: string[]
   pendingTag: string
   onChange: (next: { tags: string[]; pendingTag: string }) => void
-  /** Etiquetas del catálogo que se pueden elegir con un toque. */
-  suggestions?: string[]
-  required?: boolean
   hint?: string
-  error?: string
 }
 
 export function TagsInput({
@@ -25,21 +21,17 @@ export function TagsInput({
   tags,
   pendingTag,
   onChange,
-  suggestions = [],
-  required,
   hint,
-  error,
 }: TagsInputProps) {
   const { t } = useTranslation()
-  const available = suggestions.filter((option) => !tags.includes(option))
 
   const commitPendingTag = () => {
     onChange({ tags: addTag(tags, pendingTag), pendingTag: '' })
   }
 
   return (
-    <FormField label={label} required={required} hint={hint} error={error}>
-      {(tags.length > 0 || available.length > 0) && (
+    <FormField label={label} hint={hint}>
+      {tags.length > 0 && (
         <View style={styles.chips}>
           {tags.map((tag) => (
             <Chip
@@ -54,15 +46,6 @@ export function TagsInput({
                   pendingTag,
                 })
               }
-            />
-          ))}
-          {available.map((option) => (
-            <Chip
-              key={option}
-              label={option}
-              icon="add"
-              accessibilityLabel={t('fields.addTagNamed', { tag: option })}
-              onPress={() => onChange({ tags: [...tags, option], pendingTag })}
             />
           ))}
         </View>
