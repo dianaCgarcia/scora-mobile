@@ -12,6 +12,20 @@ La app busca el backend en la misma computadora que corre `npm start`, en el pue
 
 En el navegador (`npm run web`), el backend tiene que incluir `http://localhost:8081` en `CORS_ORIGINS`. La versión web es solo para desarrollo.
 
+## APK de prueba (Android)
+
+Hace falta el SDK de Android (plataforma 36 y NDK 27.1) y Java 17. En Linux o macOS:
+
+```bash
+npx expo prebuild -p android
+cd android
+EXPO_PUBLIC_API_URL=https://scora-backend-aonu.onrender.com/api ./gradlew :app:assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
+```
+
+El APK queda en `android/app/build/outputs/apk/release/`. La dirección del backend se graba al compilar. Antes de cada versión nueva hay que subir `android.versionCode` en `app.json`.
+
+Se firma con la clave de prueba de la plantilla de Expo, que es pública: sirve para repartirlo entre conocidos, no para publicarlo en Google Play. `prebuild` cambia los scripts `android` e `ios` de `package.json`; ese cambio no se sube.
+
 ## Estructura
 
 ```text
