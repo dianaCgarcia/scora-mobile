@@ -1,0 +1,26 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+
+import { AccountScreen } from '../screens/account/AccountScreen'
+import { CollectionDetailScreen } from '../screens/collections/CollectionDetailScreen'
+import { CollectionFormScreen } from '../screens/collections/CollectionFormScreen'
+import { CollectionsScreen } from '../screens/collections/CollectionsScreen'
+import { MembersScreen } from '../screens/collections/MembersScreen'
+import { ItemDetailScreen } from '../screens/items/ItemDetailScreen'
+import { ItemFormScreen } from '../screens/items/ItemFormScreen'
+import type { MainStackParamList } from '../types/navigation'
+
+const Stack = createNativeStackNavigator<MainStackParamList>()
+
+export function MainStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Collections" component={CollectionsScreen} />
+      <Stack.Screen name="CollectionForm" component={CollectionFormScreen} />
+      <Stack.Screen name="CollectionDetail" component={CollectionDetailScreen} />
+      <Stack.Screen name="Members" component={MembersScreen} />
+      <Stack.Screen name="ItemForm" component={ItemFormScreen} />
+      <Stack.Screen name="ItemDetail" component={ItemDetailScreen} />
+      <Stack.Screen name="Account" component={AccountScreen} />
+    </Stack.Navigator>
+  )
+}

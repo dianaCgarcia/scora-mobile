@@ -1,100 +1,101 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
   type ReactNode,
 } from 'react'
 
-import { tokenStorage } from '../services/tokenStorage'
+import { setAuthToken, setSessionExpiredHandler } from '../api/client'
+import { queryClient } from '../api/queryClient'
+import { authService } from '../services/authService'
+import { sessionStorage } from '../services/sessionStorage'
+import type { AuthResponse } from '../types/dtos'
+import type { User } from '../types/models'
 import { logger } from '../utils/logger'
 
 type AuthContextType = {
-  token: string | null
+  user: User | null
   isAuthenticated: boolean
   isLoading: boolean
-  login: (token: string) => Promise<void>
-  logout: () => Promise<void>
+  /** La sesión anterior terminó porque el token venció. */
+  sessionExpired: boolean
+  signIn: (session: AuthResponse) => Promise<void>
+  signOut: () => Promise<void>
 }
 
-const AuthContext =
-  createContext<AuthContextType | null>(null)
+const AuthContext = createContext<AuthContextType | null>(null)
 
-type AuthProviderProps = {
-  children: ReactNode
-}
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [sessionExpired, setSessionExpired] = useState(false)
 
-export function AuthProvider({
-  children,
-}: AuthProviderProps) {
-  const [token, setToken] =
-    useState<string | null>(null)
-  const [isLoading, setIsLoading] =
-    useState(true)
+  const signOut = useCallback(async () => {
+    setAuthToken(null)
+    setUser(null)
+    queryClient.clear()
 
-  const loadToken = async () => {
     try {
-      const storedToken =
-        await tokenStorage.getToken()
-
-      setToken(storedToken)
+      await sessionStorage.clear()
     } catch (error) {
-      logger.error(
-        '[AuthContext] Error loading token',
-        error,
-      )
-    } finally {
-      setIsLoading(false)
+      logger.error('[AuthContext] Error clearing session', error)
     }
-  }
-
-  useEffect(() => {
-    loadToken()
   }, [])
 
-  const login = async (
-    newToken: string,
-  ) => {
-    try {
-      await tokenStorage.saveToken(
-        newToken,
-      )
+  const signIn = useCallback(async ({ token, user }: AuthResponse) => {
+    await sessionStorage.save(token, user)
+    setAuthToken(token)
+    setSessionExpired(false)
+    setUser(user)
+  }, [])
 
-      setToken(newToken)
-    } catch (error) {
-      logger.error(
-        '[AuthContext] Error saving token',
-        error,
-      )
+  useEffect(() => {
+    setSessionExpiredHandler(() => {
+      setSessionExpired(true)
+      void signOut()
+    })
 
-      throw error
+    return () => setSessionExpiredHandler(null)
+  }, [signOut])
+
+  useEffect(() => {
+    const restoreSession = async () => {
+      try {
+        const stored = await sessionStorage.load()
+        if (!stored.token) return
+
+        setAuthToken(stored.token)
+        if (stored.user) {
+          setUser(stored.user)
+          return
+        }
+
+        // Sesión guardada por una versión anterior, que solo guardaba el token.
+        const me = await authService.me()
+        await sessionStorage.save(stored.token, me)
+        setUser(me)
+      } catch (error) {
+        setAuthToken(null)
+        logger.error('[AuthContext] Error restoring session', error)
+      } finally {
+        setIsLoading(false)
+      }
     }
-  }
 
-  const logout = async () => {
-    try {
-      await tokenStorage.removeToken()
-
-      setToken(null)
-    } catch (error) {
-      logger.error(
-        '[AuthContext] Error removing token',
-        error,
-      )
-
-      throw error
-    }
-  }
+    void restoreSession()
+  }, [])
 
   return (
     <AuthContext.Provider
       value={{
-        token,
-        isAuthenticated:
-          token !== null,
+        user,
+        isAuthenticated: user !== null,
         isLoading,
-        login,
-        logout,
+        sessionExpired,
+        signIn,
+        signOut,
       }}
     >
       {children}
@@ -103,13 +104,10 @@ export function AuthProvider({
 }
 
 export function useAuth() {
-  const context =
-    useContext(AuthContext)
+  const context = useContext(AuthContext)
 
   if (!context) {
-    throw new Error(
-      'useAuth must be used inside AuthProvider',
-    )
+    throw new Error('useAuth must be used inside AuthProvider')
   }
 
   return context

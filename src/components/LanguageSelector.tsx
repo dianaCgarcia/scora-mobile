@@ -1,62 +1,42 @@
-import React from 'react'
-import {
-  Pressable,
-  StyleSheet,
-  View,
-} from 'react-native'
+import { Pressable, StyleSheet, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
+import { setLanguage, type AppLanguage } from '../i18n'
+import { colors, radius } from '../theme'
 import { AppText } from './AppText'
-import { colors, radius, spacing } from '../theme'
+
+const languages: { value: AppLanguage; label: string; name: string }[] = [
+  { value: 'es', label: 'ES', name: 'Español' },
+  { value: 'en', label: 'EN', name: 'English' },
+]
 
 export function LanguageSelector() {
   const { i18n } = useTranslation()
 
-  const currentLanguage = i18n.language
-
-  const changeLanguage = (language: 'es' | 'en') => {
-    if (language === currentLanguage) {
-      return
-    }
-
-    i18n.changeLanguage(language)
-  }
-
   return (
     <View style={styles.container}>
-      <Pressable
-        onPress={() => changeLanguage('es')}
-        hitSlop={8}
-      >
-        <AppText
-          variant="label"
-          style={[
-            styles.language,
-            currentLanguage === 'es' && styles.activeLanguage,
-          ]}
-        >
-          ES
-        </AppText>
-      </Pressable>
+      {languages.map(({ value, label, name }) => {
+        const isSelected = i18n.language === value
 
-      <AppText style={styles.separator}>
-        |
-      </AppText>
-
-      <Pressable
-        onPress={() => changeLanguage('en')}
-        hitSlop={8}
-      >
-        <AppText
-          variant="label"
-          style={[
-            styles.language,
-            currentLanguage === 'en' && styles.activeLanguage,
-          ]}
-        >
-          EN
-        </AppText>
-      </Pressable>
+        return (
+          <Pressable
+            key={value}
+            accessibilityRole="button"
+            accessibilityLabel={name}
+            accessibilityState={{ selected: isSelected }}
+            hitSlop={6}
+            onPress={() => void setLanguage(value)}
+            style={[styles.option, isSelected && styles.selected]}
+          >
+            <AppText
+              variant="label"
+              color={isSelected ? colors.white : colors.textMuted}
+            >
+              {label}
+            </AppText>
+          </Pressable>
+        )
+      })}
     </View>
   )
 }
@@ -64,30 +44,19 @@ export function LanguageSelector() {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    alignItems: 'center',
-
-    backgroundColor: colors.surfaceContainerLow,
-    borderColor: colors.outlineVariant,
-    borderWidth: 1,
-
+    padding: 3,
     borderRadius: radius.full,
-
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-
-  language: {
-    color: colors.textMuted,
-    fontWeight: '500',
+  option: {
+    minWidth: 38,
+    alignItems: 'center',
+    paddingVertical: 7,
+    borderRadius: radius.full,
   },
-
-  activeLanguage: {
-    color: colors.primary,
-    fontWeight: '700',
-  },
-
-  separator: {
-    color: colors.outlineVariant,
-    marginHorizontal: spacing.sm,
+  selected: {
+    backgroundColor: colors.primary,
   },
 })
