@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 
 import { queryClient } from './src/api/queryClient'
+import { SlowServerNotice } from './src/components/SlowServerNotice'
 import { AuthProvider } from './src/context/AuthContext'
 import { FeedbackProvider } from './src/context/FeedbackContext'
 import { restoreLanguage } from './src/i18n'
@@ -25,6 +26,7 @@ export default function App() {
         <FeedbackProvider>
           <AuthProvider>
             <RootNavigator />
+            <SlowServerNotice />
           </AuthProvider>
         </FeedbackProvider>
       </QueryClientProvider>

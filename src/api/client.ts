@@ -2,9 +2,12 @@ import axios, { isAxiosError } from 'axios'
 
 import { env } from '../config/env'
 
+// El servidor gratuito se duerme sin uso y tarda cerca de un minuto en despertar.
+const TIMEOUT_MS = 90_000
+
 export const api = axios.create({
   baseURL: env.apiUrl,
-  timeout: 15000,
+  timeout: TIMEOUT_MS,
 })
 
 let authToken: string | null = null

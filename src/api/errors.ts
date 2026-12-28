@@ -28,6 +28,10 @@ export function getErrorStatus(error: unknown): number | undefined {
   return isAxiosError(error) ? error.response?.status : undefined
 }
 
+export function isTimeout(error: unknown): boolean {
+  return isAxiosError(error) && error.code === 'ECONNABORTED'
+}
+
 /** Clave de i18n que describe el error. */
 export function getErrorKey(error: unknown): ErrorKey {
   if (!isAxiosError(error)) return 'errors.unexpected'

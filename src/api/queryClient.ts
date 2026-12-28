@@ -5,7 +5,7 @@ import {
   QueryClient,
 } from '@tanstack/react-query'
 
-import { getErrorStatus } from './errors'
+import { getErrorStatus, isTimeout } from './errors'
 
 const MAX_RETRIES = 2
 
@@ -26,7 +26,10 @@ export const queryClient = new QueryClient({
       retry: (failureCount, error) => {
         const status = getErrorStatus(error)
         const isClientError = status !== undefined && status < 500
-        return !isClientError && failureCount < MAX_RETRIES
+        // Tras un timeout ya se esperó bastante: mejor mostrar el error.
+        return (
+          !isClientError && !isTimeout(error) && failureCount < MAX_RETRIES
+        )
       },
     },
   },

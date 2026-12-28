@@ -7,6 +7,8 @@ export const es: Translations = {
     delete: 'Eliminar',
     save: 'Guardar cambios',
     retry: 'Reintentar',
+    slowServer:
+      'El servidor se está despertando. Puede tardar cerca de un minuto.',
     noResults: 'Sin resultados',
     noResultsMessage: 'Prueba con otra búsqueda o cambia el filtro.',
   },

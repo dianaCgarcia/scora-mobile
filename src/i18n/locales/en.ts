@@ -5,6 +5,8 @@ export const en = {
     delete: 'Delete',
     save: 'Save changes',
     retry: 'Try again',
+    slowServer:
+      'The server is waking up. This can take about a minute.',
     noResults: 'No results',
     noResultsMessage: 'Try another search or change the filter.',
   },
