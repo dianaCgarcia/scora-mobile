@@ -14,6 +14,8 @@ type MultiSelectProps = {
   options: string[]
   selected: string[]
   onChange: (selected: string[]) => void
+  /** Al cerrar la lista o quitar un valor desde afuera, no con cada toque. */
+  onCommit?: () => void
   placeholder: string
   canCreate?: boolean
   required?: boolean
@@ -26,6 +28,7 @@ export function MultiSelect({
   options,
   selected,
   onChange,
+  onCommit,
   placeholder,
   canCreate,
   required,
@@ -63,9 +66,10 @@ export function MultiSelect({
               selected
               icon="close"
               accessibilityLabel={t('fields.removeTag', { tag: option })}
-              onPress={() =>
+              onPress={() => {
                 onChange(selected.filter((current) => current !== option))
-              }
+                onCommit?.()
+              }}
             />
           ))}
         </View>
@@ -77,7 +81,10 @@ export function MultiSelect({
           options={options}
           selected={selected}
           onChange={onChange}
-          onClose={() => setIsOpen(false)}
+          onClose={() => {
+            setIsOpen(false)
+            onCommit?.()
+          }}
           canCreate={canCreate}
         />
       )}

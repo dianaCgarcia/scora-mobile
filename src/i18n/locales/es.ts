@@ -224,7 +224,7 @@ export const es: Translations = {
   filters: {
     title: 'Filtros',
     description:
-      'Se muestran los ítems que cumplen todos los filtros. Dentro de un mismo campo, alcanza con uno de los valores elegidos.',
+      'Se muestran los ítems que cumplen todos los filtros. Dentro de un mismo campo, alcanza con uno de los valores elegidos. Cada lista muestra solo lo que combina con los otros filtros.',
     any: 'Cualquiera',
     from: 'Desde',
     to: 'Hasta',
