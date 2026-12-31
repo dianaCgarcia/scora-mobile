@@ -28,6 +28,11 @@ export const es: Translations = {
     memberNotFound: 'No hay ninguna cuenta de Scora con ese email.',
     memberIsSelf: 'Ya formas parte de esta colección.',
     memberExists: 'Esa persona ya es miembro de la colección.',
+    predictionNotConfigured: 'El servidor todavía no tiene configurada esta función.',
+    predictionNeedsRatings:
+      'Evalúa al menos 3 ítems de esta colección para que podamos conocer tus gustos.',
+    predictionLimit: 'Llegaste al límite de consultas de hoy. Vuelve mañana.',
+    predictionFailed: 'No pudimos evaluar la foto. Inténtalo de nuevo en un rato.',
   },
   roles: {
     OWNER: 'Propietario',
@@ -311,6 +316,30 @@ export const es: Translations = {
     uploadFailed: 'No se pudo subir la foto. Inténtalo de nuevo.',
     cameraDenied:
       'Permite el acceso a la cámara en los ajustes del teléfono para sacar fotos.',
+  },
+  prediction: {
+    title: '¿Me va a gustar?',
+    intro:
+      'Saca una foto de algo que todavía no probaste y lo comparamos con lo que evaluaste en {{collection}}.',
+    photoEmpty: 'La etiqueta, la tapa o el afiche, de cerca',
+    submit: 'Evaluar la foto',
+    waiting: 'Comparando con tus evaluaciones. Puede tardar hasta un minuto.',
+    unidentified: 'No reconocimos la foto',
+    verdicts: {
+      LIKE: 'Seguramente te guste',
+      UNSURE: 'Puede que te guste',
+      DISLIKE: 'Seguramente no sea para ti',
+    },
+    confidence: {
+      LOW: 'Confianza baja',
+      MEDIUM: 'Confianza media',
+      HIGH: 'Confianza alta',
+    },
+    estimated: 'Puntaje estimado: {{score}}',
+    alreadyRated: 'Ya lo evaluaste',
+    similar: 'Lo que más influyó',
+    disclaimer:
+      'Es una estimación hecha con IA. Mejora cuantos más ítems evalúes.',
   },
   evaluation: {
     mine: 'Tu evaluación',

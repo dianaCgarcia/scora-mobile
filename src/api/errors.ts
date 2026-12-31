@@ -15,6 +15,10 @@ const KEY_BY_API_MESSAGE: Record<string, ErrorKey> = {
   'No existe ningún usuario registrado con ese email': 'errors.memberNotFound',
   'No podés invitarte a vos mismo': 'errors.memberIsSelf',
   'Ese usuario ya es miembro de la colección': 'errors.memberExists',
+  'Predictions are not configured': 'errors.predictionNotConfigured',
+  'Not enough evaluations to predict': 'errors.predictionNeedsRatings',
+  'Daily prediction limit reached': 'errors.predictionLimit',
+  'The prediction could not be completed': 'errors.predictionFailed',
 }
 
 const KEY_BY_STATUS: Record<number, ErrorKey> = {

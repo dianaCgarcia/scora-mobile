@@ -32,6 +32,19 @@ export const imageService = {
     return result.uri
   },
 
+  /** Contenido de una foto local en base64, siempre JPEG. */
+  async toBase64(uri: string): Promise<string> {
+    const image = await ImageManipulator.manipulate(uri).renderAsync()
+    const { base64 } = await image.saveAsync({
+      compress: QUALITY,
+      format: SaveFormat.JPEG,
+      base64: true,
+    })
+    if (!base64) throw new Error('No se pudo leer la foto')
+
+    return base64
+  },
+
   /** Sube la imagen directo a R2 con una URL firmada por el backend. */
   async upload(collectionId: string, fileUri: string): Promise<UploadedImage> {
     const { data } = await api.post<PresignedUpload>(

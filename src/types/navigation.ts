@@ -18,6 +18,7 @@ export type MainStackParamList = {
   /** Sin itemId crea un ítem nuevo; con itemId lo edita. */
   ItemForm: { collectionId: string; itemId?: string }
   ItemDetail: { collectionId: string; itemId: string }
+  Prediction: { collectionId: string }
   ImageViewer: { imageUrl: string; name: string }
   Account: undefined
 }

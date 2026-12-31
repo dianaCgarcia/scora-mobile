@@ -9,6 +9,7 @@ import { ImageViewerScreen } from '../screens/items/ImageViewerScreen'
 import { ItemDetailScreen } from '../screens/items/ItemDetailScreen'
 import { ItemFiltersScreen } from '../screens/items/ItemFiltersScreen'
 import { ItemFormScreen } from '../screens/items/ItemFormScreen'
+import { PredictionScreen } from '../screens/predictions/PredictionScreen'
 import type { MainStackParamList } from '../types/navigation'
 
 const Stack = createNativeStackNavigator<MainStackParamList>()
@@ -23,6 +24,7 @@ export function MainStack() {
       <Stack.Screen name="ItemForm" component={ItemFormScreen} />
       <Stack.Screen name="ItemDetail" component={ItemDetailScreen} />
       <Stack.Screen name="ItemFilters" component={ItemFiltersScreen} />
+      <Stack.Screen name="Prediction" component={PredictionScreen} />
       <Stack.Screen
         name="ImageViewer"
         component={ImageViewerScreen}
