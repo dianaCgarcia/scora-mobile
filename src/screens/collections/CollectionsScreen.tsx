@@ -150,7 +150,7 @@ export function CollectionsScreen({
                 ]}
               />
             </View>
-          ) : null
+          ) : undefined
         }
         ListEmptyComponent={renderEmpty()}
       />

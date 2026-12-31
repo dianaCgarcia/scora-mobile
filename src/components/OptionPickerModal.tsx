@@ -170,10 +170,10 @@ export function OptionPickerModal({
                       {t('fields.addTagNamed', { tag: newOption })}
                     </AppText>
                   </Pressable>
-                ) : null
+                ) : undefined
               }
               ListEmptyComponent={
-                newOption ? null : (
+                newOption ? undefined : (
                   <AppText
                     variant="bodySmall"
                     color={colors.textMuted}

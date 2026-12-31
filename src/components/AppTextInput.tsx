@@ -1,5 +1,11 @@
 import { useState, type ComponentProps, type Ref } from 'react'
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native'
+import {
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputInstance,
+  type TextInputProps,
+} from 'react-native'
 import { MaterialIcons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 
@@ -8,7 +14,7 @@ import { FormField } from './FormField'
 import { IconButton } from './IconButton'
 
 type AppTextInputProps = Omit<TextInputProps, 'style'> & {
-  ref?: Ref<TextInput>
+  ref?: Ref<TextInputInstance>
   label?: string
   required?: boolean
   hint?: string
