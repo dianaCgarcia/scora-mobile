@@ -1,12 +1,12 @@
 # Scora Mobile
 
-App móvil de Scora: colecciones personalizables, compartidas y evaluables. Hecha con Expo SDK 54, React Native y TypeScript.
+App móvil de Scora: colecciones personalizables, compartidas y evaluables. Hecha con Expo SDK 58, React Native y TypeScript.
 
 ## Configuración
 
 1. Levantar [scora-backend](https://github.com/dianaCgarcia/scora-backend).
-2. Instalar las dependencias con `npm install`.
-3. Iniciar la app con `npm start` y abrirla con Expo Go (SDK 54), con un emulador o en el navegador (tecla `w`). El teléfono tiene que estar en la misma red wifi que la computadora.
+2. Instalar las dependencias con `npm install` (Node 22.13 o más nuevo).
+3. Iniciar la app con `npm start` y abrirla con Expo Go (SDK 58), con un emulador o en el navegador (tecla `w`). El teléfono tiene que estar en la misma red wifi que la computadora.
 
 La app busca el backend en la misma computadora que corre `npm start`, en el puerto 3000. Si está en otro lugar, o se usa `--tunnel`, hay que copiar `.env.example` como `.env.local`, poner ahí la dirección y volver a correr `npm start`. Las versiones publicadas necesitan siempre `EXPO_PUBLIC_API_URL`.
 
@@ -14,7 +14,7 @@ En el navegador (`npm run web`), el backend tiene que incluir `http://localhost:
 
 ## APK de prueba (Android)
 
-Hace falta el SDK de Android (plataforma 36 y NDK 27.1) y Java 17. En Linux o macOS:
+Hace falta el SDK de Android (plataforma 37 y NDK 27.1) y Java 17. En Linux o macOS:
 
 ```bash
 npx expo prebuild -p android

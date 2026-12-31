@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { StyleSheet, View, type TextInput } from 'react-native'
+import { StyleSheet, View, type TextInputInstance } from 'react-native'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
@@ -21,8 +21,8 @@ import { isEmail, MIN_PASSWORD_LENGTH } from '../../utils/validation'
 export function RegisterScreen({ navigation }: AuthScreenProps<'Register'>) {
   const { t, i18n } = useTranslation()
   const { signIn } = useAuth()
-  const emailRef = useRef<TextInput>(null)
-  const passwordRef = useRef<TextInput>(null)
+  const emailRef = useRef<TextInputInstance>(null)
+  const passwordRef = useRef<TextInputInstance>(null)
 
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
