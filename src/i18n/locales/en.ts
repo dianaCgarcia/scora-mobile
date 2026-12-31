@@ -221,7 +221,7 @@ export const en = {
   filters: {
     title: 'Filters',
     description:
-      'Items must match every filter. Within the same field, any of the chosen values is enough.',
+      'Items must match every filter. Within the same field, any of the chosen values is enough. Each list only shows what goes with the other filters.',
     any: 'Any',
     from: 'From',
     to: 'To',

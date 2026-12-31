@@ -17,13 +17,15 @@ import { colors, spacing } from '../../theme'
 import type { DetailField, Item } from '../../types/models'
 import type { MainScreenProps } from '../../types/navigation'
 import {
+  dropUnavailableValues,
   emptyFilterDraft,
-  getUsedValues,
+  getAvailableValues,
   matchesFilters,
   toFilterDrafts,
   toItemFilters,
   validateFilterDraft,
   type FilterDraft,
+  type ItemFilters,
 } from '../../utils/itemFilters'
 
 type Props = MainScreenProps<'ItemFilters'>
@@ -128,9 +130,15 @@ function FiltersForm({
           key={field.id}
           field={field}
           items={items}
+          filters={nextFilters}
           draft={drafts[field.id] ?? emptyFilterDraft}
           onChange={(draft) =>
             setDrafts((current) => ({ ...current, [field.id]: draft }))
+          }
+          onCommit={() =>
+            setDrafts((current) =>
+              dropUnavailableValues(items, current, field.id),
+            )
           }
         />
       ))}
@@ -141,18 +149,22 @@ function FiltersForm({
 function FieldFilterInput({
   field,
   items,
+  filters,
   draft,
   onChange,
+  onCommit,
 }: {
   field: DetailField
   items: Item[]
+  filters: ItemFilters
   draft: FilterDraft
   onChange: (draft: FilterDraft) => void
+  onCommit: () => void
 }) {
   const { t } = useTranslation()
   const options = useMemo(
-    () => getUsedValues(items, field.id),
-    [items, field.id],
+    () => getAvailableValues(items, filters, field.id),
+    [items, filters, field.id],
   )
 
   if (field.type === 'STRING' || field.type === 'MULTI_STRING') {
@@ -163,6 +175,7 @@ function FieldFilterInput({
         options={options}
         selected={draft.values}
         onChange={(values) => onChange({ ...draft, values })}
+        onCommit={onCommit}
       />
     )
   }

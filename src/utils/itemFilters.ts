@@ -19,10 +19,19 @@ function getTexts(item: Item, fieldId: string): string[] {
   return value.valueString ? [value.valueString] : value.valueStringArray
 }
 
-/** Valores que aparecen en los ítems: elegir otro no daría resultados. */
-export function getUsedValues(items: Item[], fieldId: string): string[] {
+/**
+ * Valores de un campo que dan resultados junto con los demás filtros. El filtro
+ * del propio campo no cuenta, porque sus valores se suman entre sí.
+ */
+export function getAvailableValues(
+  items: Item[],
+  filters: ItemFilters,
+  fieldId: string,
+): string[] {
+  const { [fieldId]: _own, ...others } = filters
+  const matching = items.filter((item) => matchesFilters(item, others))
   return sortAlphabetically([
-    ...new Set(items.flatMap((item) => getTexts(item, fieldId))),
+    ...new Set(matching.flatMap((item) => getTexts(item, fieldId))),
   ])
 }
 
@@ -93,13 +102,15 @@ export function validateFilterDraft(
   return undefined
 }
 
-/** Solo para borradores que pasaron validateFilterDraft. */
+/** Los borradores con errores se ignoran. */
 export function toItemFilters(
   drafts: Record<string, FilterDraft>,
 ): ItemFilters {
   const filters: ItemFilters = {}
 
   for (const [fieldId, draft] of Object.entries(drafts)) {
+    if (validateFilterDraft(draft)) continue
+
     const min = parseDecimal(draft.min) ?? undefined
     const max = parseDecimal(draft.max) ?? undefined
 
@@ -111,4 +122,45 @@ export function toItemFilters(
   }
 
   return filters
+}
+
+/**
+ * Quita de los demás campos los valores que dejaron de dar resultados después de
+ * editar uno. Los valores del campo editado y los rangos no se tocan.
+ */
+export function dropUnavailableValues(
+  items: Item[],
+  drafts: Record<string, FilterDraft>,
+  editedFieldId: string,
+): Record<string, FilterDraft> {
+  const others = Object.keys(drafts).filter(
+    (fieldId) => fieldId !== editedFieldId && drafts[fieldId].values.length > 0,
+  )
+
+  const filters = toItemFilters(drafts)
+  const fixed = Object.fromEntries(
+    Object.entries(filters).filter(([fieldId]) => !others.includes(fieldId)),
+  )
+  let matching = items.filter((item) => matchesFilters(item, fixed))
+  // Un rango sin resultados no es motivo para borrar lo elegido.
+  if (matching.length === 0) return drafts
+
+  // De a uno, para quitar solo los campos que no combinan con los anteriores.
+  for (const fieldId of others) {
+    const next = matching.filter((item) =>
+      matchesFilters(item, { [fieldId]: filters[fieldId] }),
+    )
+    if (next.length > 0) matching = next
+  }
+
+  const result = { ...drafts }
+  for (const fieldId of others) {
+    const used = new Set(matching.flatMap((item) => getTexts(item, fieldId)))
+    const draft = drafts[fieldId]
+    result[fieldId] = {
+      ...draft,
+      values: draft.values.filter((value) => used.has(value)),
+    }
+  }
+  return result
 }
