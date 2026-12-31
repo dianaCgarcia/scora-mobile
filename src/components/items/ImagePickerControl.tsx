@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     right: spacing.sm,
   },
   busy: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
