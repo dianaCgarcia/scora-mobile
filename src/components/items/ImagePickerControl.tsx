@@ -26,12 +26,17 @@ type ImagePickerControlProps = {
   onChange: (uri: string | null) => void
   /** La imagen se está subiendo. */
   uploading?: boolean
+  /** Texto cuando no hay foto. */
+  emptyLabel?: string
+  disabled?: boolean
 }
 
 export function ImagePickerControl({
   uri,
   onChange,
   uploading = false,
+  emptyLabel,
+  disabled = false,
 }: ImagePickerControlProps) {
   const { t } = useTranslation()
   const { showWarning } = useFeedback()
@@ -87,12 +92,12 @@ export function ImagePickerControl({
               color={colors.primary}
             />
             <AppText variant="bodySmall" color={colors.textMuted}>
-              {t('image.empty')}
+              {emptyLabel ?? t('image.empty')}
             </AppText>
           </>
         )}
 
-        {uri && !isBusy && (
+        {uri && !isBusy && !disabled && (
           <View style={styles.remove}>
             <IconButton
               icon="close"
@@ -120,7 +125,7 @@ export function ImagePickerControl({
             icon="photo-library"
             variant="secondary"
             size="small"
-            disabled={isBusy}
+            disabled={isBusy || disabled}
             onPress={() => void pick('library')}
           />
         </View>
@@ -130,7 +135,7 @@ export function ImagePickerControl({
             icon="photo-camera"
             variant="secondary"
             size="small"
-            disabled={isBusy}
+            disabled={isBusy || disabled}
             onPress={() => void pick('camera')}
           />
         </View>

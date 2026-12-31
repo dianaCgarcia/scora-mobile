@@ -113,3 +113,21 @@ export interface ItemDetail extends Item {
 export interface EvaluationWithUser extends Evaluation {
   user: Pick<User, 'id' | 'username'>
 }
+
+export type RatedItem = Pick<Item, 'id' | 'name'> &
+  Pick<Evaluation, 'simpleRating' | 'numericRating'>
+
+/** Respuesta de POST /predictions */
+export interface Prediction {
+  /** false si la foto no permite reconocer el ítem: solo vale reason. */
+  identified: boolean
+  name: string
+  description: string
+  verdict: 'LIKE' | 'UNSURE' | 'DISLIKE'
+  confidence: 'LOW' | 'MEDIUM' | 'HIGH'
+  /** En la escala de la colección. null en las de Me gusta. */
+  predictedRating: number | null
+  reason: string
+  alreadyRated: RatedItem | null
+  similarItems: RatedItem[]
+}

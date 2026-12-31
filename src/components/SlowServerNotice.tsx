@@ -4,6 +4,7 @@ import { useIsFetching, useIsMutating } from '@tanstack/react-query'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslation } from 'react-i18next'
 
+import { queryKeys } from '../hooks/queryKeys'
 import { colors, radius, shadows, spacing } from '../theme'
 import { AppText } from './AppText'
 
@@ -16,7 +17,13 @@ const BOTTOM_OFFSET = 96
  * un minuto. Avisa que la app sigue esperando.
  */
 export function SlowServerNotice() {
-  const isWaiting = useIsFetching() + useIsMutating() > 0
+  // Las predicciones tardan aunque el servidor esté despierto, y su pantalla ya
+  // avisa que hay que esperar.
+  const mutating = useIsMutating({
+    predicate: ({ options }) =>
+      options.mutationKey?.[0] !== queryKeys.prediction[0],
+  })
+  const isWaiting = useIsFetching() + mutating > 0
 
   // Se monta de nuevo en cada espera, así el contador arranca de cero.
   return isWaiting ? <DelayedNotice /> : null

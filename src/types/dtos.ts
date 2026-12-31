@@ -83,3 +83,12 @@ export interface PresignedUpload {
   publicUrl: string
   expiresIn: number
 }
+
+export interface PredictionDto {
+  collectionId: string
+  /** Sin el prefijo data:. */
+  imageBase64: string
+  mediaType: 'image/jpeg'
+  /** Idioma de la explicación. */
+  language: 'es' | 'en'
+}

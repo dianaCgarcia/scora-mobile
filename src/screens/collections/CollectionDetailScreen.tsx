@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
+import { AppButton } from '../../components/AppButton'
 import { AppCard } from '../../components/AppCard'
 import { AppScreen } from '../../components/AppScreen'
 import { AppText } from '../../components/AppText'
@@ -177,6 +178,17 @@ export function CollectionDetailScreen({
 
             {hasItems && (
               <>
+                {canWrite(role) && (
+                  <AppButton
+                    title={t('prediction.title')}
+                    icon="photo-camera"
+                    variant="secondary"
+                    size="small"
+                    onPress={() =>
+                      navigation.navigate('Prediction', { collectionId })
+                    }
+                  />
+                )}
                 <View style={styles.searchRow}>
                   <View style={styles.search}>
                     <AppTextInput

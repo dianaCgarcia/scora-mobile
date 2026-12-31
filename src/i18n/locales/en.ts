@@ -26,6 +26,11 @@ export const en = {
     memberNotFound: 'There’s no Scora account with that email.',
     memberIsSelf: 'You’re already part of this collection.',
     memberExists: 'That person is already a member of the collection.',
+    predictionNotConfigured: 'This feature isn’t set up on the server yet.',
+    predictionNeedsRatings:
+      'Rate at least 3 items in this collection so we can learn your taste.',
+    predictionLimit: 'You’ve reached today’s limit. Come back tomorrow.',
+    predictionFailed: 'We couldn’t evaluate the photo. Try again in a while.',
   },
   roles: {
     OWNER: 'Owner',
@@ -307,6 +312,29 @@ export const en = {
     viewLarge: 'View photo full size',
     uploadFailed: 'The photo couldn’t be uploaded. Try again.',
     cameraDenied: 'Allow camera access in your phone’s settings to take photos.',
+  },
+  prediction: {
+    title: 'Will I like it?',
+    intro:
+      'Take a photo of something you haven’t tried and we’ll compare it with what you rated in {{collection}}.',
+    photoEmpty: 'The label, cover or poster, up close',
+    submit: 'Evaluate photo',
+    waiting: 'Comparing with your ratings. This can take up to a minute.',
+    unidentified: 'We couldn’t recognize the photo',
+    verdicts: {
+      LIKE: 'You’ll probably like it',
+      UNSURE: 'You might like it',
+      DISLIKE: 'Probably not for you',
+    },
+    confidence: {
+      LOW: 'Low confidence',
+      MEDIUM: 'Medium confidence',
+      HIGH: 'High confidence',
+    },
+    estimated: 'Estimated score: {{score}}',
+    alreadyRated: 'You already rated it',
+    similar: 'What weighed the most',
+    disclaimer: 'This is an AI estimate. It improves as you rate more items.',
   },
   evaluation: {
     mine: 'Your rating',

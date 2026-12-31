@@ -23,6 +23,9 @@ export const endpoints = {
     base: '/evaluations',
     byItem: (itemId: string) => `/evaluations/item/${itemId}`,
   },
+  predictions: {
+    base: '/predictions',
+  },
   uploads: {
     presign: '/uploads/presign',
   },
